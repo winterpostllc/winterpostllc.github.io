@@ -103,7 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   <p class="sub">Beyond games, we build tools for everyday work.</p>
   <div class="games">
     <article class="game">
-      <img src="img/zeffl.png" alt="Zeffl icon">
+      <img src="https://play-lh.googleusercontent.com/UEDuVajeAQ-4_kt27V6WaZGGmIFdiqM3Yn9To2guYmdkmOyTrWjMOG_L1SiuIfSbldp4CHvU5UtEuTz1R8mwl44=s192" alt="Zeffl icon">
       <div>
         <h3>Zeffl – AI Notes, Docs &amp; PDF</h3>
         <p>Write by hand, mark up PDFs and get maths answers in one smart notebook.</p>
@@ -142,7 +142,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 const GAMES = [
   {name:"Spiral Drop", slug:"spiral-drop", pkg:"", soon:true, genre:"Arcade",
    text:"A colourful 3D helix tower. Spin it to drop your ball through the gaps, floor by floor, all the way to the bottom."},
-  {name:"Zag Path: Tap & Turn", slug:"zag-path", pkg:"com.winterpost.zagpath", genre:"Arcade",
+  {name:"Zag Path: Tap & Turn", slug:"zag-path", pkg:"com.winterpost.zagpath", icon:"https://play-lh.googleusercontent.com/pcsb/AEecphamFsnSIZ9Ljp_PVShWflMjok8NybAOVzaYlQWqeGvfKrPFsD6yIO3GfQISeKe-_ViKDZ07F0cevfeev-U3SZTnT_SwJYw=s192", genre:"Arcade",
    text:"Tap to turn at every corner of a zig-zag path. Grab the gems, don't fall off the edge and see how far you can go."},
   {name:"Slab Stack: Tap & Build", slug:"slab-stack", pkg:"com.winterpost.slabstack", genre:"Arcade",
    text:"Tap to drop each sliding slab onto the tower. Overhang gets sliced off, so line up Perfect drops to keep your width and build as high as you can."},
@@ -162,7 +162,7 @@ document.getElementById("shelf").innerHTML = GAMES.filter(g => SHELF.includes(g.
   `<a class="phone" href="${play(g)}" aria-label="${esc(g.name)} on Google Play"><img src="img/${esc(g.slug)}-shot.jpg" alt="${esc(g.name)} screenshot"></a>`).join("");
 document.getElementById("list").innerHTML = GAMES.map(g => `
   <article class="game">
-    ${g.soon ? `<span class="soon-icon" aria-hidden="true"></span>` : `<img src="img/${esc(g.slug)}.png" alt="${esc(g.name)} icon">`}
+    ${g.soon ? `<span class="soon-icon" aria-hidden="true"></span>` : `<img src="${esc(g.icon || "img/" + g.slug + ".png")}" alt="${esc(g.name)} icon">`}
     <div>
       <h3>${esc(g.name)}</h3>
       <p>${esc(g.text)}</p>

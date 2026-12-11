@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Winterpost LLC – Games and Apps</title>
+<link rel="canonical" href="https://winterpostllc.com/">
+<meta name="description" content="Winterpost LLC makes simple one-tap mobile games and the Zeffl notes app for Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a small indie studio, calm and confident, black-and-white like its games.
+   IDEA: a studio shelf of game boxes; each game is a phone standing on the shelf.
+   PICTURE: phones showing real screenshots, standing on a ruled shelf over an ice-blue field.
+   COLOUR and TYPE: ink and paper with one ice-blue field; Unbounded (the games' lettering) + Manrope.
+   LAYOUT: header, hero band with shelf, games list, about, contact, footer. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f6f2,#0e0f10);--ink:light-dark(#0d0d0d,#f3f3ef);--muted:light-dark(#5d5d58,#a4a49e);
+  --card:light-dark(#ffffff,#17181a);--rule:light-dark(#0d0d0d,#f3f3ef);--ice:light-dark(#bfe3ff,#1d3a52);--line:light-dark(#d9d9d3,#2b2c2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{border-bottom:2px solid var(--rule)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px/1 Unbounded,sans-serif;text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav a{text-decoration:none;font-weight:600;padding:10px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--ice);outline:none}
+.hero{background:var(--ice)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:end;padding-top:clamp(36px,6vw,80px)}
+h1{font:800 clamp(34px,5vw,54px)/1.05 Unbounded,sans-serif;margin:0 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.lede{font-size:17px;max-width:34em;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero-copy{padding-bottom:clamp(36px,6vw,80px)}
+.shelf{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,36px);padding:0 4%}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--ink);border-radius:3px 3px 0 0}
+.phone{position:relative;z-index:1;width:clamp(120px,17vw,200px);aspect-ratio:9/17.6;background:#0d0d0d;border-radius:24px;padding:8px;box-shadow:0 18px 30px -18px rgba(0,0,0,.55);margin-bottom:14px;text-decoration:none}
+.phone:nth-child(2){transform:translateY(-22px) rotate(2deg)}
+.phone:nth-child(1){transform:rotate(-2deg)}
+.phone img{display:block;width:100%;height:100%;object-fit:cover;border-radius:17px;background:#222}
+.phone span{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);white-space:nowrap;font:600 13px/1 Manrope,sans-serif;color:var(--ink);display:none}
+@media(prefers-reduced-motion:no-preference){.phone{transition:transform .25s ease}.phone:hover{transform:translateY(-30px) rotate(0)}}
+section{padding:clamp(40px,6vw,80px) 0}
+h2{font:800 clamp(26px,3.4vw,36px)/1.1 Unbounded,sans-serif;margin:0 0 10px}
+.sub{color:var(--muted);margin:0 0 32px;max-width:40em}
+.games{display:grid;gap:20px}
+.game{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:22px;align-items:center;background:var(--card);border:2px solid var(--rule);border-radius:20px;padding:22px}
+.game img{width:96px;height:96px;border-radius:22px;border:1px solid var(--line)}
+.game h3{font:800 20px/1.2 Unbounded,sans-serif;margin:0 0 6px}
+.game p{margin:0 0 10px}
+.meta{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.meta a{color:var(--muted)}
+.actions{display:flex;flex-direction:column;gap:10px}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.about{border-top:2px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.cols h3{font:700 17px/1.3 Manrope,sans-serif;margin:0 0 6px}
+.cols p{margin:0;color:var(--muted)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact .sub{color:inherit;opacity:.8}
+.mail{font:600 clamp(18px,2.6vw,26px)/1.2 Unbounded,sans-serif;overflow-wrap:anywhere}
+footer{padding:28px 0;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.soon-icon{width:96px;height:96px;border-radius:22px;background:conic-gradient(from 0deg,#ff5a5a,#ffb84d,#ffe36b,#5ad38a,#4db8ff,#9b7bff,#ff5a5a);position:relative}
+.soon-icon::after{content:"";position:absolute;inset:34%;border-radius:50%;background:var(--card)}
+@media(max-width:820px){.soon-icon{width:72px;height:72px;border-radius:16px}}
+@media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}.game{grid-template-columns:72px minmax(0,1fr);align-items:start;gap:16px}.game img{width:72px;height:72px;border-radius:16px}.actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}}
+@media(max-width:600px){.hero .wrap{grid-template-columns:minmax(0,1fr);align-items:stretch}.hero-copy{padding-bottom:0}.shelf{order:2}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top" aria-label="Winterpost LLC home">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="currentColor"/><path d="M8 10l4 12 4-9 4 9 4-12" fill="none" stroke="var(--bg)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Winterpost
+  </a>
+  <nav aria-label="Main"><a href="#games">Games</a><a href="#apps">Apps</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div class="hero-copy">
+    <h1>Small games you can play with one thumb.</h1>
+    <p class="lede">Winterpost LLC is an independent studio making quick, clean puzzle and arcade games for Android, plus Zeffl, a smart notebook app. Easy to start, hard to put down, free to play.</p>
+    <a class="btn" href="#games">See our games</a>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</div></div>
+
+<section id="games"><div class="wrap">
+  <h2>Our games</h2>
+  <p class="sub">Every game is free on Google Play and supported by ads, with an option to remove them.</p>
+  <div class="games" id="list"></div>
+</div></section>
+
+<section id="apps" class="about"><div class="wrap">
+  <h2>Our apps</h2>
+  <p class="sub">Beyond games, we build tools for everyday work.</p>
+  <div class="games">
+    <article class="game">
+      <img src="img/zeffl.png" alt="Zeffl icon">
+      <div>
+        <h3>Zeffl – AI Notes, Docs &amp; PDF</h3>
+        <p>Write by hand, mark up PDFs and get maths answers in one smart notebook.</p>
+        <div class="meta"><span>Productivity</span><span>Android</span><a href="https://getzeffl.com/">getzeffl.com</a><a href="https://getzeffl.com/privacy">Privacy policy</a></div>
+      </div>
+      <div class="actions"><a class="btn" href="https://play.google.com/store/apps/details?id=com.getzeffl.app">Get it on Google Play</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="about" class="about"><div class="wrap">
+  <h2>About the studio</h2>
+  <p class="sub">We keep our games simple: one idea, one control and short rounds you can finish while the kettle boils.</p>
+  <div class="cols">
+    <div><h3>No sign-up</h3><p>Open the game and play. We don't ask for your name, email or location.</p></div>
+    <div><h3>Your progress stays with you</h3><p>Scores, coins and settings are saved on your phone, not on our servers.</p></div>
+    <div><h3>Clear about ads</h3><p>Ads are served by Google AdMob. Each game's privacy policy explains what AdMob collects.</p></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="sub">Questions, bugs or ideas for a game? Write to us.</p>
+  <p class="mail">care.thewinterpost@gmail.com</p>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="yr">2026</span> Winterpost LLC</span>
+  <span id="pol"></span>
+</div></footer>
+
+<script>
+{
+/* To add a new game, add one entry here (and its icon + screenshot in img/, privacy page in privacy/). */
+const GAMES = [
+  {name:"Spiral Drop", slug:"spiral-drop", pkg:"", soon:true, genre:"Arcade",
+   text:"A colourful 3D helix tower. Spin it to drop your ball through the gaps, floor by floor, all the way to the bottom."},
+  {name:"Zag Path: Tap & Turn", slug:"zag-path", pkg:"com.winterpost.zagpath", genre:"Arcade",
+   text:"Tap to turn at every corner of a zig-zag path. Grab the gems, don't fall off the edge and see how far you can go."},
+  {name:"Slab Stack: Tap & Build", slug:"slab-stack", pkg:"com.winterpost.slabstack", genre:"Arcade",
+   text:"Tap to drop each sliding slab onto the tower. Overhang gets sliced off, so line up Perfect drops to keep your width and build as high as you can."},
+  {name:"Shape Shift: Tap & Fit", slug:"shape-shift", pkg:"com.winterpost.shapeshift", genre:"Arcade",
+   text:"Walls fall toward you, each with a circle, square or triangle hole. Tap to switch your shape and slip through before the wall hits."},
+  {name:"Twin Lanes: Tap & Dodge", slug:"twin-lanes", pkg:"com.winterpost.twinlanes", genre:"Arcade",
+   text:"One tap swaps both dots between their lanes. Dodge the red blocks, grab the rings and chase your best score on easy, medium or hard."},
+  {name:"Orbit Hop: Tap & Jump", slug:"orbit-hop", pkg:"com.winterpost.orbithop", genre:"Arcade",
+   text:"Tap to hop between spinning rings and land between the spikes. Every ring spins at its own speed, so every hop is a split-second timing test."},
+  {name:"Exit Lines: Arrow Puzzle", slug:"exit-lines", pkg:"com.winterpost.exitlines", genre:"Puzzle",
+   text:"Tap an arrow and it slides off the board the way it points. Work out the right order to clear every line without a crash."}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const play = g => "https://play.google.com/store/apps/details?id=" + encodeURIComponent(g.pkg);
+const SHELF = ["slab-stack","shape-shift","twin-lanes"];
+document.getElementById("shelf").innerHTML = GAMES.filter(g => SHELF.includes(g.slug)).map(g =>
+  `<a class="phone" href="${play(g)}" aria-label="${esc(g.name)} on Google Play"><img src="img/${esc(g.slug)}-shot.jpg" alt="${esc(g.name)} screenshot"></a>`).join("");
+document.getElementById("list").innerHTML = GAMES.map(g => `
+  <article class="game">
+    ${g.soon ? `<span class="soon-icon" aria-hidden="true"></span>` : `<img src="img/${esc(g.slug)}.png" alt="${esc(g.name)} icon">`}
+    <div>
+      <h3>${esc(g.name)}</h3>
+      <p>${esc(g.text)}</p>
+      <div class="meta"><span>${esc(g.genre)}</span><span>Android</span><a href="privacy/${esc(g.slug)}.html">Privacy policy</a></div>
+    </div>
+    <div class="actions">${g.soon ? `<span class="btn ghost">Coming soon to Google Play</span>` : `<a class="btn" href="${play(g)}">Get it on Google Play</a>`}</div>
+  </article>`).join("");
+document.getElementById("pol").innerHTML = GAMES.map(g => `<a href="privacy/${esc(g.slug)}.html">${esc(g.name.split(":")[0])} privacy</a>`).join(" · ");
+document.getElementById("yr").textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>

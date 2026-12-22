@@ -140,6 +140,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 {
 /* To add a new game, add one entry here (and its icon + screenshot in img/, privacy page in privacy/). */
 const GAMES = [
+  {name:"Boltz", slug:"boltz", pkg:"com.winterpost.blotz", icon:"https://play-lh.googleusercontent.com/pcsb/AEecphZGnSUt0uU8isNcYFsWUO1njwPYKfcon4yoyTgKdDgHJl2MohzbiXCFP_NmYRoiknnwEYRXv5z90OgkgUePMu53PM5yY3I=s192", privacy:"https://playboltz.com/privacy", genre:"Board",
+   text:"A quick online board race for 2 to 4 players. Race to the other side, block rivals with walls and paint the board with ink."},
   {name:"One Button Escape: Troll Jump", slug:"one-button-escape", pkg:"com.winterpost.onebuttonescape", soon:true, genre:"Platformer",
    text:"You never stop running and you can only jump. Escape 30 troll levels where spikes pop up, floors drop and the flag runs away."},
   {name:"Hex Block: Honeycomb Puzzle", slug:"hex-block", pkg:"com.winterpost.hexblock", soon:true, genre:"Puzzle",
@@ -170,11 +172,11 @@ document.getElementById("list").innerHTML = GAMES.map(g => `
     <div>
       <h3>${esc(g.name)}</h3>
       <p>${esc(g.text)}</p>
-      <div class="meta"><span>${esc(g.genre)}</span><span>Android</span><a href="privacy/${esc(g.slug)}.html">Privacy policy</a></div>
+      <div class="meta"><span>${esc(g.genre)}</span><span>Android</span><a href="${esc(g.privacy || "privacy/" + g.slug + ".html")}">Privacy policy</a></div>
     </div>
     <div class="actions">${g.soon ? `<span class="btn ghost">Coming soon to Google Play</span>` : `<a class="btn" href="${play(g)}">Get it on Google Play</a>`}</div>
   </article>`).join("");
-document.getElementById("pol").innerHTML = GAMES.map(g => `<a href="privacy/${esc(g.slug)}.html">${esc(g.name.split(":")[0])} privacy</a>`).join(" · ");
+document.getElementById("pol").innerHTML = GAMES.map(g => `<a href="${esc(g.privacy || "privacy/" + g.slug + ".html")}">${esc(g.name.split(":")[0])} privacy</a>`).join(" · ");
 document.getElementById("yr").textContent = new Date().getFullYear();
 }
 </script>
